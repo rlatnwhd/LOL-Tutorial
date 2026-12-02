@@ -44,12 +44,10 @@ h1 em { color: var(--gold); font-style: normal; }
 .catalog { padding-block: 28px 76px; min-height: 45vh; }
 .catalog-tools { display: flex; gap: 14px; justify-content: space-between; align-items: center; }
 .filters { display: flex; flex-wrap: wrap; gap: 7px; }
-.filter-group { display: flex; flex-wrap: wrap; gap: 5px; padding-inline-start: 7px; border-inline-start: 1px solid var(--border); }
-.filters button { display: inline-flex; align-items: center; gap: 5px; }
-.filters img { object-fit: contain; }
-.combat-icon { display: inline-block; flex: 0 0 18px; height: 18px; background: #fff; mask: center / contain no-repeat; }
-.combat-icon--ap { background: #bd81ff; }
-.combat-icon--ad { background: #ff666d; }
+.filter-group { display: flex; flex: 0 0 auto; flex-wrap: wrap; max-width: 100%; gap: 5px; padding-inline-start: 7px; border-inline-start: 1px solid var(--border); }
+.filters button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; white-space: nowrap; }
+.filters img { flex: none; object-fit: contain; }
+.filters .melee-icon { filter: brightness(0) invert(1); }
 .filters button, .variants button { min-height: 42px; padding: 8px 13px; border: 1px solid var(--border); background: #111a27; color: var(--muted); font-weight: 700; font-size: .875rem; transition: color .2s, border-color .2s, background .2s; }
 .filters button:hover, .variants button:hover { border-color: var(--cyan); }
 .filters [aria-pressed="true"], .variants [aria-pressed="true"] { background: #182c36; color: #d4f8fe; border-color: #6bb8c8; }

@@ -222,9 +222,13 @@ function App() {
             <button aria-pressed={!active} onClick={() => setFilters(initialFilters)}>전체</button>
             {filterGroups.map(({ id, label, options }) => <div className="filter-group" key={id} role="group" aria-label={label}>
               {options.map(([value, name]) => <button key={value} aria-pressed={filters[id].includes(value)} onClick={() => toggleFilter(id, value)}>
-                {combatIcons[value]
-                  ? <span className={`combat-icon combat-icon--${value.toLowerCase()}`} aria-hidden="true" style={{ maskImage: `url(${asset(`filters/${combatIcons[value]}`)})` }} />
-                  : <img alt="" src={asset(`filters/${value.toLowerCase()}.png`)} width="17" height="17" />}
+                <img
+                  className={value === 'Melee' ? 'melee-icon' : undefined}
+                  alt=""
+                  src={asset(`filters/${combatIcons[value] ?? `${value.toLowerCase()}.png`}`)}
+                  width="18"
+                  height="18"
+                />
                 {name}
               </button>)}
             </div>)}
