@@ -40,7 +40,7 @@ export default defineConfig({
     name: 'riot-assets',
     apply: 'build',
     async writeBundle({ dir }) {
-      await Promise.all(['champion', 'passive', 'spell', 'splash', 'filters'].map((folder) =>
+      await Promise.all(['champion', 'passive', 'spell', 'splash', 'filters', 'item'].map((folder) =>
         cp(resolve('assets', folder), resolve(dir, 'assets', folder), { recursive: true }),
       ));
     },

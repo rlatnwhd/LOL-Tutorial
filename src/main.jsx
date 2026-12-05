@@ -4,6 +4,7 @@ import champions from 'virtual:champion-catalog';
 import videoCatalog from '../data/ability-videos.json';
 import combatProfiles from '../data/combat-profiles.json';
 import { combos } from './combos';
+import { AramBuildPanel } from './AramBuildPanel';
 import opggCombos from '../data/opgg-combos.json';
 import { isAramCombo } from './aram-combos';
 import { searchChampions } from './champion-search';
@@ -91,6 +92,7 @@ function ChampionDetail({ champion, onClose, onNavigate, canNavigate }) {
   const isOpgg = comboSource === 'opgg' || !localClips.length;
   const championCombos = isOpgg ? opggClips : localClips;
   const showCombo = skill === 'combo';
+  const showBuild = skill === 'build';
   const combo = championCombos?.[comboIndex];
 
   function navigate(direction) {
@@ -123,7 +125,7 @@ function ChampionDetail({ champion, onClose, onNavigate, canNavigate }) {
           <p>{champion.title}</p>
         </div>
       </div>
-      <div className={showCombo ? 'detail-body detail-body--combo' : 'detail-body'}>
+      <div className={showBuild ? 'detail-body detail-body--build' : showCombo ? 'detail-body detail-body--combo' : 'detail-body'}>
         <div className="abilities">
           <div className="skills" aria-label="스킬 선택">
             {abilities.map((item, index) => <button key={index} aria-pressed={skill === index} aria-label={`${slots[index]} ${item.name}`} onClick={() => setSkill(index)}>
@@ -131,8 +133,9 @@ function ChampionDetail({ champion, onClose, onNavigate, canNavigate }) {
               <span>{slots[index]}</span>
             </button>)}
             {hasCombos && <button className="combo-button" aria-pressed={showCombo} onClick={() => setSkill('combo')}>콤보</button>}
+            <button className="combo-button" aria-pressed={showBuild} onClick={() => setSkill('build')}>템트리</button>
           </div>
-          {showCombo ? <>
+          {showBuild ? null : showCombo ? <>
             {localClips.length > 0 && opggClips.length > 0 && <div className="combo-sources" role="group" aria-label="영상 출처">
               <button aria-pressed={!isOpgg} onClick={() => { if (isOpgg) { setComboSource('local'); setComboIndex(0); } }}>저장한 영상 <span>{localClips.length}</span></button>
               <button aria-pressed={isOpgg} onClick={() => { if (!isOpgg) { setComboSource('opgg'); setComboIndex(0); } }}>OP.GG <span>{opggClips.length}</span></button>
@@ -149,7 +152,7 @@ function ChampionDetail({ champion, onClose, onNavigate, canNavigate }) {
             <p>{plainText(ability.description)}</p>
           </div>}
         </div>
-        {showCombo ? <div className="ability-media combo-media slide-in" key={combo.video ?? combo.youtubeId}>
+        {showBuild ? <AramBuildPanel key={champion.id} champion={champion} /> : showCombo ? <div className="ability-media combo-media slide-in" key={combo.video ?? combo.youtubeId}>
           <div className="media-frame">
             {combo.youtubeId ? <iframe
               src={`https://www.youtube-nocookie.com/embed/${combo.youtubeId}?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist=${combo.youtubeId}`}
@@ -209,11 +212,11 @@ function App() {
     </header>
     <main id="top">
       <section className="hero">
-        <div className="hero-art art-slide" style={{ backgroundImage: `url(${art('Ahri')})` }} />
+        <div className="hero-art art-slide" style={{ backgroundImage: `url(${art('Xerath')})` }} />
         <div className="shell hero-inner slide-in">
-          <p className="eyebrow">리그 오브 레전드</p>
+          <p className="eyebrow">리그 오브 레전드 · 칼바람 나락</p>
           <h1>챔피언 <em>도감</em></h1>
-          <p>이름이나 역할군으로 찾아보고, 스킬 시연 영상을 확인하세요.</p>
+          <p>챔피언을 찾아 스킬과 콤보를 보고, 상대 조합에 맞는 아이템을 골라보세요.</p>
         </div>
       </section>
       <section className="shell catalog" aria-label="챔피언 목록">

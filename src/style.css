@@ -91,6 +91,25 @@ h1 em { color: var(--gold); font-style: normal; }
 .skills .combo-button { padding: 0 10px; min-height: 49px; font-size: .875rem; font-weight: 750; }
 .skills .combo-button[aria-pressed="true"] { color: var(--gold); }
 .detail-body--combo { grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr); }
+.detail-body--build { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.aram-build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; }
+.build-column { min-width: 0; padding: 16px; border: 1px solid var(--border); background: #0c1420; }
+.build-column h3 { margin: 5px 0 12px; font-size: 1.35rem; }
+.build-matchups { margin-bottom: 12px; }
+.build-advice, .build-stat { padding: 12px; background: #121f2e; border: 1px solid var(--border); margin-bottom: 9px; }
+.build-advice h4 { margin: 0 0 8px; color: var(--gold); }
+.build-advice p, .build-stat p { color: var(--muted); font-size: .9rem; }
+.build-advice .heal-rating { color: var(--cyan); font-weight: 750; margin-bottom: 8px; }
+.heal-path { margin-top: 10px; padding: 9px; border: 1px solid #5d8397; background: #0c1420; }
+.heal-path h5 { font-size: .9rem; margin: 0 0 6px; color: var(--gold); }
+.heal-path .heal-tier { font-size: .75rem; margin: 4px 0; }
+.build-items { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; }
+.build-items li { display: flex; align-items: center; gap: 6px; font-size: .8rem; line-height: 1.35; color: #e0eaf6; }
+.build-items img { border: 1px solid #596a7d; object-fit: cover; }
+.build-stat-heading { display: flex; gap: 6px 10px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 8px; }
+.build-win { color: var(--gold); font-weight: 800; }
+.build-note { color: var(--muted); font-size: .8rem; margin-top: 6px; }
+.build-link { display: inline-block; margin-top: 10px; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 .combo-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .combo-sources button { padding: 7px 10px; border: 1px solid var(--border); background: #101b29; font-size: .875rem; }
 .combo-sources button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
@@ -147,6 +166,7 @@ footer { background: #0b121d; border-top: 1px solid var(--border); }
   .detail-hero { min-height: 185px; }
   .detail-title, .detail-body { padding: 16px; }
   .detail-body { grid-template-columns: 1fr; gap: 16px; }
+  .aram-build { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
